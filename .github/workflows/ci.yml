@@ -15,6 +15,7 @@ jobs:
         shell: bash
 
     strategy:
+      fail-fast: false
       matrix:
         os: ['ubuntu-latest', 'windows-latest']
         ruby: ['4.0', '3.4', '3.3', '3.2']
@@ -78,6 +79,7 @@ jobs:
           bundle exec rake coverage
 
       - name: Upload coverage report
+        if: false
         uses: codecov/codecov-action@v7
         with:
           name: ${{ runner.os }}-${{ matrix.ruby }}-frozen_string_literal-${{ matrix.frozen_string_literal }}
